@@ -43,7 +43,7 @@ QMX Fusion is a fully self-contained single HTML file that provides a rich graph
 
 **Key capabilities:**
 
-- CAT control over USB serial at 115200 baud
+- CAT control over the USB virtual COM port
 - Real-time audio streaming (receive and transmit)
 - Spectrum analyser and waterfall display
 - DSP filters for SSB and CW
@@ -80,7 +80,7 @@ The interface uses the **Web Serial API** for CAT control and the **Web Audio AP
 
 1. Connect the QMX to your PC via USB.
 2. Open `QMX-Fusion-Tabbed.html` in Chrome or Edge.
-3. On the **📻 Radio** tab, check the baud rate is set to **115200**.
+3. On the **📻 Radio** tab, nothing needs setting: the radio is a USB virtual COM port, so there's no baud rate.
 4. Click **Connect** — the browser will show a serial port picker. Select the QMX port.
 5. Once connected the LCD display will show the current frequency and mode.
 6. Click **Start** in the Audio Stream panel (🎧 Audio & DSP tab) and select your QMX audio device to enable receive audio.
@@ -103,7 +103,7 @@ The primary operating tab — open here for normal use.
 | Centre | LCD Frequency Display, Main Tuning Knob, VFO & Transmit, Status Bar |
 | Right | Quick Controls, Controls (AF Gain / CW Speed / RF Gain knobs, Power meter) |
 
-**Serial Connection** — baud rate selector and Connect/Disconnect button.
+**Serial Connection** — Connect/Disconnect button.
 
 **Tuning Step & Autotune** — sets the step size for the main tuning knob (1 Hz – 10 kHz). The **AUTOTUNE CW/SSB NOW** button performs an immediate signal-peak scan. The **AUTOTUNE** toggle enables continuous background autotune.
 

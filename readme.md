@@ -119,7 +119,7 @@ Requires browsers supporting:
 - Latency: ~50-100ms depending on browser
 
 ### Serial Communication
-- Baud rate: 115200
+- Connection: USB virtual COM port (no baud rate to set)
 - Protocol: QMX CAT commands
 - Connection: WebSerial API
 

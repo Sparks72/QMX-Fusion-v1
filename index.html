@@ -1756,8 +1756,7 @@
             <div class="panel" id="serialPanel">
                 <h3>Serial</h3>
                 <div class="control-group">
-                    <label>Baud Rate</label>
-                    <select id="baudRate"><option value="115200" selected>115200</option></select>
+                    <p style="margin:0;font-size:0.85em;opacity:0.8;line-height:1.4">Connects by USB<br><span style="font-size:0.9em">(USB virtual COM port: no baud rate to set)</span></p>
                 </div>
                 <button id="connectBtn" class="btn btn-primary" style="margin-top:10px;">Connect</button>
             
@@ -4439,7 +4438,6 @@ document.getElementById('vfoSwap').addEventListener('click', async () => {
                 const btn = document.getElementById('connectBtn');
                 const statusDot = document.getElementById('statusDot');
                 const statusText = document.getElementById('statusText');
-                const baudDropdown = document.getElementById('baudRate');
                 if (this.connected) {
                     btn.textContent = 'Disconnect';
                     btn.classList.remove('btn-primary');
@@ -4447,7 +4445,6 @@ document.getElementById('vfoSwap').addEventListener('click', async () => {
                     statusDot.classList.add('connected');
                     statusText.textContent = 'CONNECTED';
                     statusText.className = 'status-text connected';
-                    baudDropdown.disabled = true;
                 } else {
                     btn.textContent = 'Connect Serial';
                     btn.classList.remove('btn-danger');
@@ -4455,7 +4452,6 @@ document.getElementById('vfoSwap').addEventListener('click', async () => {
                     statusDot.classList.remove('connected');
                     statusText.textContent = 'DISCONNECTED';
                     statusText.className = 'status-text disconnected';
-                    baudDropdown.disabled = false;
                 }
             }
 
@@ -7117,11 +7113,11 @@ setBandFrequency(band) {
                         return false;
                     }
 
-                    const selectedBaud = parseInt(document.getElementById('baudRate').value);
+                    // Web Serial needs a number to open the port; the radio is a USB virtual COM port and ignores it
                     
                     this.port = await navigator.serial.requestPort();
                     await this.port.open({ 
-                        baudRate: selectedBaud,
+                        baudRate: 115200,
                         dataBits: 8,
                         stopBits: 1,
                         parity: 'none',
@@ -7135,7 +7131,7 @@ setBandFrequency(band) {
 					if (this.sounds) this.sounds.connect();
                     this.lastCommandTime = Date.now();
                     this.updateConnectionStatus();
-                    this.logCAT(`Serial connected at ${selectedBaud} baud`, 'rx');
+                    this.logCAT('Serial connected (USB)', 'rx');
                     await this.sendCommand('QB0');
                     await this.sendCommand('Q90'); 
                     
