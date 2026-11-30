@@ -164,3 +164,11 @@ Developed for the QMX transceiver by QRP Labs.
 ---
 
 **Note**: This software is provided as-is. Always verify proper operation before on-air use.
+
+---
+
+## ☕ Support
+
+If this tool has been useful to you, you're welcome to buy me a coffee: **[paypal.me/PaulHarrison810](https://paypal.me/PaulHarrison810)**
+
+More of my free browser tools: **[sparks72.github.io](https://sparks72.github.io/)**
